@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Public APIs Directory</title>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      overflow-x: hidden;
+    }
+
+    #particles-js {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      top: 0;
+      left: 0;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      background: rgba(20, 20, 30, 0.6);
+      backdrop-filter: blur(8px);
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      margin: 0;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      opacity: 0.8;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    /* Search + Filter */
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 25px;
+    }
+
+    .controls input, .controls select {
+      padding: 12px 15px;
+      border-radius: 8px;
+      border: none;
+      margin: 5px 0;
+      flex: 1;
+      min-width: 200px;
+      font-size: 1rem;
+    }
+
+    /* API Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 20px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0px 8px 20px rgba(0,0,0,0.5);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+    }
+
+    .card a {
+      text-decoration: none;
+      color: #58a6ff;
+      font-weight: bold;
+    }
+
+    .card a:hover {
+      color: #ff6b6b;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 30px;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="particles-js"></div>
+
+  <header>
+    <h1>🌐 Public APIs Directory</h1>
+    <p>Discover free & useful APIs for your next project</p>
+  </header>
+
+  <div class="container">
+    <div class="controls">
+      <input type="text" id="search" placeholder="🔍 Search APIs...">
+      <select id="categoryFilter">
+        <option value="all">All Categories</option>
+        <option value="Weather">Weather</option>
+        <option value="News">News</option>
+        <option value="Space">Space</option>
+        <option value="Movies">Movies</option>
+        <option value="Books">Books</option>
+        <option value="Currency">Currency</option>
+        <option value="AI">AI</option>
+      </select>
+    </div>
+
+    <div class="grid" id="apiGrid"></div>
+  </div>
+
+  <footer>
+    <p>Made by Karan Singh | © 2025</p>
+  </footer>
+
+  <script>
+    // API Data (can be replaced with external JSON later)
+    const apis = [
+      { name: "OpenWeatherMap", category: "Weather", desc: "Get weather data worldwide.", url: "https://openweathermap.org/api" },
+      { name: "WeatherAPI", category: "Weather", desc: "Free & paid weather API.", url: "https://www.weatherapi.com/" },
+      { name: "NewsAPI", category: "News", desc: "Latest headlines & sources.", url: "https://newsapi.org/" },
+      { name: "NASA APIs", category: "Space", desc: "Explore space images, data, and more.", url: "https://api.nasa.gov/" },
+      { name: "OMDb API", category: "Movies", desc: "Movie and TV show information.", url: "https://www.omdbapi.com/" },
+      { name: "Google Books", category: "Books", desc: "Search books with Google API.", url: "https://developers.google.com/books" },
+      { name: "Exchange Rate API", category: "Currency", desc: "Free foreign exchange rate data.", url: "https://exchangerate.host/" },
+      { name: "OpenAI API", category: "AI", desc: "AI tools for text, images, and more.", url: "https://platform.openai.com/" }
+    ];
+
+    const grid = document.getElementById("apiGrid");
+    const searchInput = document.getElementById("search");
+    const filterSelect = document.getElementById("categoryFilter");
+
+    function renderAPIs() {
+      let search = searchInput.value.toLowerCase();
+      let filter = filterSelect.value;
+
+      grid.innerHTML = "";
+      apis.filter(api => 
+        (filter === "all" || api.category === filter) && 
+        api.name.toLowerCase().includes(search)
+      ).forEach(api => {
+        let card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <h3>${api.name}</h3>
+          <p>${api.desc}</p>
+          <p><strong>Category:</strong> ${api.category}</p>
+          <a href="${api.url}" target="_blank">Visit API →</a>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    searchInput.addEventListener("input", renderAPIs);
+    filterSelect.addEventListener("change", renderAPIs);
+
+    renderAPIs();
+
+    /* Background Particles */
+    particlesJS("particles-js", {
+      "particles": {
+        "number": { "value": 80 },
+        "color": { "value": "#58a6ff" },
+        "shape": { "type": "circle" },
+        "opacity": { "value": 0.5 },
+        "size": { "value": 3 },
+        "line_linked": { "enable": true, "distance": 120, "color": "#58a6ff", "opacity": 0.4, "width": 1 },
+        "move": { "enable": true, "speed": 2 }
+      }
+    });
+  </script>
+
+</body>
+</html>
